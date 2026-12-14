@@ -24,7 +24,7 @@ your own copy** — see [How to work with these notebooks](#how-to-work-with-the
 | 1 | Environment, Python and MDAnalysis foundations | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook1.ipynb) | optional | Run a notebook, install packages, mount Drive, write basic Python, load a PDB structure into MDAnalysis |
 | 2 | Protein analysis with MDAnalysis | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook2.ipynb) | no | Select atoms, measure distances, angles and dihedrals, compute the radius of gyration, assign secondary structure and build a Ramachandran plot |
 | 3 | Nucleic acids: helical vs. non-helical | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook3.ipynb) | no | Compare A-, B- and Z-DNA quantitatively: Watson–Crick distances, rise, twist, backbone torsions — and show numerically why a folded RNA is not a helix |
-| 4 | Structure prediction with ColabFold / AlphaFold2 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook4.ipynb) | **yes** | Predict a structure from sequence and, more importantly, decide whether to believe it: MSA depth, pLDDT, PAE, recycles |
+| 4 | Structure prediction with ColabFold / AlphaFold2 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook4.ipynb) | **yes** | Predict a structure from sequence and, more importantly, decide whether to believe it: MSA depth, pLDDT, PAE, recycles — then superpose the prediction on an experimental structure and see whether the confidence was earned |
 | 5 | Molecular docking with Gnina | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook5.ipynb) | **yes** | Prepare a receptor and a ligand, find a pocket, dock, read the scores for what they are, and check that a pose is physically possible |
 | 6 | Quantum mechanics with Psi4 and RDKit | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook6.ipynb) | no | Run single-point and geometry-optimization calculations, interpret a dipole moment and an electrostatic potential surface, and map a potential energy surface |
 
@@ -48,6 +48,7 @@ assumes; do it first even if you already know some Python.
              ├── lesson01/
              ├── lesson02/
              ├── lesson03/
+             ├── lesson04/
              ├── lesson05/
              └── lesson06/
    ```
@@ -107,7 +108,10 @@ failure.
 **4. Files written to `/content` disappear with the machine. Files written to your Drive do not.**
 That is the whole reason the notebooks mount your Google Drive and write their results there.
 Large downloads (the gnina binary, the AlphaFold2 parameters, P2Rank) deliberately stay in
-`/content`, because they are re-downloaded in seconds and would otherwise fill your Drive.
+`/content`, because they are re-downloaded in minutes and would otherwise fill your Drive.
+Notebook 4 is the one place where this matters enough to be spelled out: AlphaFold2's
+parameters are about 4 GB, so that notebook writes its results to Drive without ever
+changing the working directory.
 
 **5. Installing takes minutes, and sometimes restarts the kernel.**
 Notebooks 5 and 6 install Conda inside Colab (via `condacolab`), and that **restarts the
