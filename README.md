@@ -1,1 +1,246 @@
-# BQI762_structural_bioinformatics
+# BQI762 — Structural Bioinformatics
+
+Hands-on notebooks for **BQI762**, a graduate course in the Programa de Pós-Graduação em
+Bioquímica e Biotecnologia of the **Universidade Federal de Viçosa (UFV)**, taught in English
+and maintained by **[LaSIM](https://github.com/lasim-ufv)** — Laboratório de Simulações
+Moleculares, Departamento de Bioquímica e Biologia Molecular, UFV, Viçosa – MG, Brazil.
+
+Six notebooks take you from "I have never written a line of Python" to running protein
+structure prediction, molecular docking and quantum-chemistry calculations yourself, reading
+the output critically, and knowing what each method can and cannot tell you.
+
+**You do not need to install anything.** Everything runs in Google Colab, in your browser, on
+Google's computers. You need a Google account and a reasonable internet connection.
+
+---
+
+## The notebooks
+
+Click a badge to open that notebook in Colab. **The first thing you do, every time, is make
+your own copy** — see [How to work with these notebooks](#how-to-work-with-these-notebooks).
+
+| # | Topic | Open | GPU | What you will be able to do afterwards |
+|---|-------|------|-----|----------------------------------------|
+| 1 | Environment, Python and MDAnalysis foundations | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook1.ipynb) | optional | Run a notebook, install packages, mount Drive, write basic Python, load a PDB structure into MDAnalysis |
+| 2 | Protein analysis with MDAnalysis | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook2.ipynb) | no | Select atoms, measure distances, angles and dihedrals, compute the radius of gyration, assign secondary structure and build a Ramachandran plot |
+| 3 | Nucleic acids: helical vs. non-helical | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook3.ipynb) | no | Compare A-, B- and Z-DNA quantitatively: Watson–Crick distances, rise, twist, backbone torsions — and show numerically why a folded RNA is not a helix |
+| 4 | Structure prediction with ColabFold / AlphaFold2 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook4.ipynb) | **yes** | Predict a structure from sequence and, more importantly, decide whether to believe it: MSA depth, pLDDT, PAE, recycles |
+| 5 | Molecular docking with Gnina | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook5.ipynb) | **yes** | Prepare a receptor and a ligand, find a pocket, dock, read the scores for what they are, and check that a pose is physically possible |
+| 6 | Quantum mechanics with Psi4 and RDKit | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook6.ipynb) | no | Run single-point and geometry-optimization calculations, interpret a dipole moment and an electrostatic potential surface, and map a potential energy surface |
+
+The notebooks build on each other. Notebook 1 teaches the mechanics that every later notebook
+assumes; do it first even if you already know some Python.
+
+---
+
+## Before your first class (about 15 minutes)
+
+1. **Sign in to a Google account** you are happy to use for coursework.
+2. **Open Notebook 1** with the badge above. It will open in Colab in read-only mode.
+3. **File → Save a copy in Drive.** You now have your own editable copy. Everything you do
+   happens there.
+4. **Create a folder in your Drive for this course.** The notebooks expect:
+
+   ```
+   My Drive/
+     └── ENSINO/
+         └── BQI762/
+             ├── lesson01/
+             ├── lesson02/
+             ├── lesson03/
+             ├── lesson05/
+             └── lesson06/
+   ```
+
+   You do not have to create these by hand: each notebook now creates its own folder on the
+   first run. But you *do* need to know where your files are going — see
+   [`drivepath`](#the-one-convention-you-must-know-drivepath).
+5. **Run the first few cells of Notebook 1** to check that Drive mounts and that `!nvidia-smi`
+   reports a GPU when you ask for one. If that works, you are ready.
+
+---
+
+## How to work with these notebooks
+
+**This repository is the reference version.** The notebooks here are the ones we teach from.
+They are stored **without any saved output**, on purpose: the results are for you to produce,
+not to read. An empty notebook that fills up as you run it is the whole point of the exercise.
+
+The workflow for every class is the same:
+
+1. Open the notebook **from the badge in this README**, so you always get the current version
+   (bugs get fixed; your old copy will not have the fix).
+2. **File → Save a copy in Drive.** Rename it something like
+   `notebook2_<your-name>.ipynb`.
+3. Work in your copy. Break it, edit it, add cells, write notes in it. That is what it is for.
+4. Keep your copy. Several notebooks end with an exercise that asks you to hand it in.
+
+> **Never edit the repository version and never ask for it back.** If your own copy stops
+> working, throw it away and take a fresh copy from the badge. Nothing here is precious.
+
+---
+
+## How a Colab notebook actually works
+
+If this is your first notebook, these five facts explain almost every confusing thing that
+will happen to you.
+
+**1. A notebook is a list of cells, and you run them in order.**
+`Shift + Enter` runs the cell you are on and moves to the next. **Runtime → Run all** runs the
+whole notebook from the top. The `[ ]` to the left of a cell becomes `[*]` while it is running
+and `[7]` when it is done — the number tells you the order in which cells were actually run,
+which is not necessarily the order they appear on screen.
+
+**2. The cells share one memory.**
+A variable created in one cell exists in every cell afterwards. This is why order matters: if
+you skip the cell that defines `drivepath` and run the one that uses it, you get
+`NameError: name 'drivepath' is not defined`. The fix is almost always "go back and run the
+cells above".
+
+**3. The computer you are using is rented, and it goes away.**
+Colab gives you a virtual machine somewhere in a Google data centre. It disconnects after a
+period of inactivity, and everything in its memory is lost: your variables, your imported
+libraries, your installed packages. The code in the notebook survives, because that is saved in
+your Drive. When this happens you re-run the notebook from the top. This is normal, not a
+failure.
+
+**4. Files written to `/content` disappear with the machine. Files written to your Drive do not.**
+That is the whole reason the notebooks mount your Google Drive and write their results there.
+Large downloads (the gnina binary, the AlphaFold2 parameters, P2Rank) deliberately stay in
+`/content`, because they are re-downloaded in seconds and would otherwise fill your Drive.
+
+**5. Installing takes minutes, and sometimes restarts the kernel.**
+Notebooks 5 and 6 install Conda inside Colab (via `condacolab`), and that **restarts the
+runtime on purpose**. You will see a message saying the session crashed or restarted. It did
+not crash — carry on with the next cell. After a restart you must re-run any cell that defines
+a variable you still need.
+
+### Asking for a GPU
+
+Notebooks 4 and 5 want a GPU. Colab gives you a CPU by default:
+
+> **Runtime → Change runtime type → Hardware accelerator → T4 GPU → Save**
+
+The runtime reconnects, so you start again from the top. Notebook 1 shows you how to check
+with `!nvidia-smi`. GPU time on the free tier is limited; if you are refused one, Notebook 5
+still runs on the CPU (just slower), while Notebook 4 really does need one.
+
+---
+
+## The one convention you must know: `drivepath`
+
+Every notebook defines a single variable near the top:
+
+```python
+drivepath = "/content/drive/MyDrive/ENSINO/BQI762/lesson02"
+os.makedirs(drivepath, exist_ok=True)
+```
+
+`drivepath` is **the folder on your Google Drive where that lesson writes its files** —
+downloaded structures, prepared receptors, docking poses, plots, optimized geometries. It is
+the same name in all six notebooks, so once you understand it in Notebook 1 you understand it
+everywhere.
+
+If you prefer a different folder, change that one line; everything downstream follows it. If a
+cell fails with `FileNotFoundError` on a path under `/content/drive`, the cause is almost
+always that Drive was not mounted, or that `drivepath` points somewhere that does not exist.
+
+---
+
+## Exercises
+
+Notebooks 2, 3, 4, 5 and 6 end with an exercise and a blank cell that says
+*"Write your interpretation here"*.
+
+**Take that cell seriously.** Reporting a number is the easy half of computational chemistry;
+saying what it means, and what it does not mean, is the half that matters. Being right is not
+the point — keeping an honest record of your reasoning is. A good answer says what you
+computed, what you expected, what you actually got, and what you think explains the
+difference.
+
+---
+
+## When something goes wrong
+
+Read the **last line** of a Python error first — that is the one that names the problem. Then
+check this table.
+
+| What you see | What it means | What to do |
+|---|---|---|
+| `NameError: name 'x' is not defined` | A cell that creates `x` has not run in this session | Re-run the cells above, or the whole notebook from the top |
+| "Your session crashed" right after a `condacolab` cell | Expected: installing Conda restarts the kernel on purpose | Carry on with the next cell |
+| `ModuleNotFoundError` for something you installed | The runtime restarted and lost the install | Re-run the install cell, then the imports |
+| `FileNotFoundError` on a `/content/drive/...` path | Drive is not mounted, or `drivepath` is wrong | Re-run the Drive-mount cell; check the folder exists in your Drive |
+| `returned non-zero exit status 127` (Notebook 5) | A program could not start because a shared library is missing | Re-run the cell *"Make gnina runnable and test it"* — it rebuilds `GNINA_ENV`, which is lost on every restart |
+| `nvidia-smi: command not found` | No GPU attached to this runtime | Runtime → Change runtime type → T4 GPU, then run from the top |
+| A cell runs forever | Usually a large download or a long optimization | Check the progress bar; the install cells of Notebooks 5 and 6 legitimately take 5–10 minutes |
+| A 3D viewer shows an empty box | The structure file was not written, or was read with the wrong format | Re-run the cell that creates the file and check it appears in your Drive folder |
+| Everything is broken and you do not know why | It happens | **Runtime → Disconnect and delete runtime**, then Run all from the top. This solves a surprising fraction of problems |
+
+If none of that helps, bring the **full error message** to class — not a screenshot of the
+last line, the whole traceback.
+
+---
+
+## Software used, and what to cite
+
+If you use any of these in your own work, cite them. Every project page below tells you how.
+
+| Tool | Used in | Project page |
+|---|---|---|
+| [MDAnalysis](https://www.mdanalysis.org) | 1, 2, 3 | https://www.mdanalysis.org/pages/citations/ |
+| [py3Dmol / 3Dmol.js](https://3dmol.csb.pitt.edu) | all | https://3dmol.csb.pitt.edu |
+| [ColabFold](https://github.com/sokrypton/ColabFold) | 4 | [Nature Methods, 2022](https://www.nature.com/articles/s41592-022-01488-1) |
+| [AlphaFold2](https://github.com/google-deepmind/alphafold) | 4 | [Nature, 2021](https://www.nature.com/articles/s41586-021-03819-2) |
+| [Gnina](https://github.com/gnina/gnina) | 5 | GNINA 1.3, *J. Cheminform.*, 2025 |
+| [P2Rank](https://github.com/rdk/p2rank) | 5 | https://github.com/rdk/p2rank |
+| [PoseBusters](https://github.com/maabuu/posebusters) | 5 | [10.1039/D3SC04185A](https://doi.org/10.1039/D3SC04185A) |
+| [PDBFixer / OpenMM](https://openmm.org) | 5 | https://openmm.org |
+| [RDKit](https://www.rdkit.org) | 5, 6 | https://www.rdkit.org |
+| [Psi4](https://psicode.org) | 6 | https://psicode.org |
+
+Structures come from the [RCSB Protein Data Bank](https://www.rcsb.org). Notebook 5 is adapted
+from **Cloud-Bind** (Pablo R. Arantes, Conrado Pedebos, Rodrigo Ligabue-Braun).
+
+---
+
+## A short glossary
+
+Terms that will come up before they are formally defined.
+
+- **PDB entry** — an experimentally determined structure, identified by a four-character code
+  (`1AKI`). It is a model fitted to data, not a photograph: it has a resolution, it may have
+  missing atoms, and it never has hydrogens from X-ray diffraction.
+- **Topology vs. coordinates** — *what* the atoms are (names, residues, bonds, charges) vs.
+  *where* they are. MDAnalysis keeps both in a `Universe`.
+- **Force field (MM)** — a classical, empirical description of molecular energy: balls on
+  springs with electrostatics. Fast, and blind to electrons.
+- **Quantum mechanics (QM)** — solving (approximately) for the electrons themselves. Thousands
+  of times more expensive, and the only way to get properties that are electronic in nature.
+- **Basis set** — the set of functions used to build molecular orbitals. Bigger is more
+  accurate and more expensive; `6-31G(d)` is a reasonable teaching compromise.
+- **Geometry optimization** — moving the atoms downhill in energy until the forces vanish. It
+  finds *a* minimum, not necessarily *the* minimum.
+- **Dihedral (torsion) angle** — the rotation about a bond, defined by four atoms. The
+  coordinate that conformational preference lives in.
+- **RMSD** — root-mean-square deviation: one number for how different two structures are, in Å.
+- **Docking score** — a heuristic number fitted to rank poses. **It is not a binding free
+  energy**, and you should never report it as one.
+- **MSA** — multiple sequence alignment. For AlphaFold2 it is the most important input by far:
+  the evolutionary signal is where the structural information comes from.
+- **pLDDT / PAE** — AlphaFold2's two confidence measures: per-residue local confidence, and
+  pairwise confidence in the relative position of two residues. A structure can score well on
+  one and badly on the other.
+
+---
+
+## License and contact
+
+Teaching material of **LaSIM**, Departamento de Bioquímica e Biologia Molecular, Universidade
+Federal de Viçosa. You are welcome to reuse and adapt it; please keep the attribution and cite
+the underlying software.
+
+Problems with a notebook — a cell that fails, a link that is dead, an explanation that does not
+explain — are best reported as an
+[issue](https://github.com/lasim-ufv/BQI762_structural_bioinformatics/issues), with the full
+error message and the notebook number.
