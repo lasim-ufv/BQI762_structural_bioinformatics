@@ -28,6 +28,7 @@ your own copy** — see [How to work with these notebooks](#how-to-work-with-the
 | 5 | Molecular docking with Gnina | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook5.ipynb) | **yes** | Prepare a receptor and a ligand, find a pocket, dock, read the scores for what they are, and check that a pose is physically possible |
 | 6 | Protein–protein docking with HADDOCK3 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook6.ipynb) | no | Turn experimental data into distance restraints, dock two proteins, and grade your own models with the CAPRI criteria and DockQ |
 | 7 | Quantum mechanics with Psi4 and RDKit | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook7.ipynb) | no | Run single-point and geometry-optimization calculations, interpret a dipole moment and an electrostatic potential surface, and map a potential energy surface |
+| 8 | Molecular mechanics: MM against QM | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook8.ipynb) | no | Write a force field energy function yourself, read its parameters from a published force field, run the same scans as Notebook 7 and see where molecular mechanics agrees with quantum mechanics and where it cannot |
 
 The notebooks build on each other. Notebook 1 teaches the mechanics that every later notebook
 assumes; do it first even if you already know some Python.
@@ -52,7 +53,8 @@ assumes; do it first even if you already know some Python.
              ├── lesson04/
              ├── lesson05/
              ├── lesson06/
-             └── lesson07/
+             ├── lesson07/
+             └── lesson08/
    ```
 
    You do not have to create these by hand: each notebook now creates its own folder on the
