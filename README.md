@@ -5,7 +5,7 @@ Bioquímica e Biotecnologia of the **Universidade Federal de Viçosa (UFV)**, ta
 and maintained by **[LaSIM](https://github.com/lasim-ufv)** — Laboratório de Simulações
 Moleculares, Departamento de Bioquímica e Biologia Molecular, UFV, Viçosa – MG, Brazil.
 
-Six notebooks take you from "I have never written a line of Python" to running protein
+Seven notebooks take you from "I have never written a line of Python" to running protein
 structure prediction, molecular docking and quantum-chemistry calculations yourself, reading
 the output critically, and knowing what each method can and cannot tell you.
 
@@ -26,7 +26,8 @@ your own copy** — see [How to work with these notebooks](#how-to-work-with-the
 | 3 | Nucleic acids: helical vs. non-helical | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook3.ipynb) | no | Compare A-, B- and Z-DNA quantitatively: Watson–Crick distances, rise, twist, backbone torsions — and show numerically why a folded RNA is not a helix |
 | 4 | Structure prediction with ColabFold / AlphaFold2 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook4.ipynb) | **yes** | Predict a structure from sequence and, more importantly, decide whether to believe it: MSA depth, pLDDT, PAE, recycles — then superpose the prediction on an experimental structure and see whether the confidence was earned |
 | 5 | Molecular docking with Gnina | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook5.ipynb) | **yes** | Prepare a receptor and a ligand, find a pocket, dock, read the scores for what they are, and check that a pose is physically possible |
-| 6 | Quantum mechanics with Psi4 and RDKit | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook6.ipynb) | no | Run single-point and geometry-optimization calculations, interpret a dipole moment and an electrostatic potential surface, and map a potential energy surface |
+| 6 | Protein–protein docking with HADDOCK3 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook6.ipynb) | no | Turn experimental data into distance restraints, dock two proteins, and grade your own models with the CAPRI criteria and DockQ |
+| 7 | Quantum mechanics with Psi4 and RDKit | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook7.ipynb) | no | Run single-point and geometry-optimization calculations, interpret a dipole moment and an electrostatic potential surface, and map a potential energy surface |
 
 The notebooks build on each other. Notebook 1 teaches the mechanics that every later notebook
 assumes; do it first even if you already know some Python.
@@ -50,7 +51,8 @@ assumes; do it first even if you already know some Python.
              ├── lesson03/
              ├── lesson04/
              ├── lesson05/
-             └── lesson06/
+             ├── lesson06/
+             └── lesson07/
    ```
 
    You do not have to create these by hand: each notebook now creates its own folder on the
@@ -80,6 +82,24 @@ The workflow for every class is the same:
 > working, throw it away and take a fresh copy from the badge. Nothing here is precious.
 
 ---
+
+## Every notebook opens the same way
+
+All seven notebooks begin with the same two sections, in the same order, with the same cells:
+
+1. **Installing the software** — whatever that lesson needs.
+2. **Connecting Google Drive** — two cells: mount the Drive, then define `drivepath` and move into it.
+
+The install cells share two helper functions, written out in full in every notebook so you can read them:
+
+- **`run("...")`** runs a shell command and prints `OK` or `FAIL` for it, showing the last lines of the error only when something went wrong. Installing with `!pip install` prints hundreds of lines in which a failure is easy to miss.
+- **`check(packages=[...], commands=[...])`** then confirms what actually arrived. An install cell that finishes quietly having installed nothing is the worst kind of failure, because the error surfaces ten cells later, far from its cause.
+
+Notebook 1 is the exception: it uses the bare `!pip install` form, because explaining that form is part of the lesson.
+
+That order is not arbitrary. An install can restart the Colab runtime, and a restart undoes the Drive mount — so installing first saves you from mounting twice.
+
+You practise this once in Notebook 1, where it is explained line by line, and from then on it is the same ritual every week. If a notebook ever misbehaves, running those first cells again from the top is the first thing to try.
 
 ## How a Colab notebook actually works
 
@@ -153,7 +173,7 @@ always that Drive was not mounted, or that `drivepath` points somewhere that doe
 
 ## Exercises
 
-Notebooks 2, 3, 4, 5 and 6 end with an exercise and a blank cell that says
+Notebooks 2, 3, 4, 5, 6 and 7 end with an exercise and a blank cell that says
 *"Write your interpretation here"*.
 
 **Take that cell seriously.** Reporting a number is the easy half of computational chemistry;
@@ -200,8 +220,12 @@ If you use any of these in your own work, cite them. Every project page below te
 | [P2Rank](https://github.com/rdk/p2rank) | 5 | https://github.com/rdk/p2rank |
 | [PoseBusters](https://github.com/maabuu/posebusters) | 5 | [10.1039/D3SC04185A](https://doi.org/10.1039/D3SC04185A) |
 | [PDBFixer / OpenMM](https://openmm.org) | 5 | https://openmm.org |
-| [RDKit](https://www.rdkit.org) | 5, 6 | https://www.rdkit.org |
-| [Psi4](https://psicode.org) | 6 | https://psicode.org |
+| [RDKit](https://www.rdkit.org) | 5, 7 | https://www.rdkit.org |
+| [Psi4](https://psicode.org) | 7 | https://psicode.org |
+| [HADDOCK3](https://github.com/haddocking/haddock3) | 6 | https://www.bonvinlab.org/haddock3/ |
+| [CNS](http://cns-online.org) (engine used by HADDOCK3) | 6 | free for non-profit use only |
+| [pdb-tools](https://github.com/haddocking/pdb-tools) | 6 | https://github.com/haddocking/pdb-tools |
+| [PRODIGY](https://github.com/haddocking/prodigy) | 6 | https://github.com/haddocking/prodigy |
 
 Structures come from the [RCSB Protein Data Bank](https://www.rcsb.org). Notebook 5 is adapted
 from **Cloud-Bind** (Pablo R. Arantes, Conrado Pedebos, Rodrigo Ligabue-Braun).
@@ -232,6 +256,8 @@ Terms that will come up before they are formally defined.
   energy**, and you should never report it as one.
 - **MSA** — multiple sequence alignment. For AlphaFold2 it is the most important input by far:
   the evolutionary signal is where the structural information comes from.
+- **AIR (ambiguous interaction restraint)** — HADDOCK's way of writing down a vague experimental result: *some* atom of this residue should touch *some* atom of the partner's interface. It is how mutagenesis or NMR data become geometry.
+- **CAPRI classes / DockQ** — the community standard for grading a docking model against the experimental complex. DockQ puts Fnat, i-RMSD and l-RMSD into one number from 0 to 1: below 0.23 Incorrect, then Acceptable, Medium, and High above 0.80.
 - **pLDDT / PAE** — AlphaFold2's two confidence measures: per-residue local confidence, and
   pairwise confidence in the relative position of two residues. A structure can score well on
   one and badly on the other.
