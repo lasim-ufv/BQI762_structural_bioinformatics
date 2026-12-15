@@ -198,6 +198,7 @@ check this table.
 | `ModuleNotFoundError` for something you installed | The runtime restarted and lost the install | Re-run the install cell, then the imports |
 | `FileNotFoundError` on a `/content/drive/...` path | Drive is not mounted, or `drivepath` is wrong | Re-run the Drive-mount cell; check the folder exists in your Drive |
 | `returned non-zero exit status 127` (Notebook 5) | A program could not start because a shared library is missing | Re-run the cell *"Make gnina runnable and test it"* — it rebuilds `GNINA_ENV`, which is lost on every restart |
+| `FileNotFoundError: Could not find ...cluster_1_model_1.pdb` (Notebook 6) | HADDOCK3 compresses every model to `.pdb.gz` when a module finishes, and deletes the original | Re-run Section 9 before Section 10: it defines `model_file()`, which finds the `.gz` and unpacks it |
 | `nvidia-smi: command not found` | No GPU attached to this runtime | Runtime → Change runtime type → T4 GPU, then run from the top |
 | A cell runs forever | Usually a large download or a long optimization | Check the progress bar; the install cells of Notebooks 5 and 6 legitimately take 5–10 minutes |
 | A 3D viewer shows an empty box | The structure file was not written, or was read with the wrong format | Re-run the cell that creates the file and check it appears in your Drive folder |
