@@ -29,6 +29,7 @@ your own copy** — see [How to work with these notebooks](#how-to-work-with-the
 | 6 | Protein–protein docking with HADDOCK3 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook6.ipynb) | no | Turn experimental data into distance restraints, dock two proteins, and grade your own models with the CAPRI criteria and DockQ |
 | 7 | Quantum mechanics with Psi4 and RDKit | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook7.ipynb) | no | Run single-point and geometry-optimization calculations, interpret a dipole moment and an electrostatic potential surface, and map a potential energy surface |
 | 8 | Molecular mechanics with GAFF and OpenMM | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook8.ipynb) | no | Parameterize a molecule with GAFF from Python (ACPYPE), read every force constant and charge out of an OpenMM System, write the Amber energy function yourself and check it against OpenMM, watch a minimisation frame by frame, then run the scans of Notebook 7 and see where a force field agrees with quantum mechanics and where it cannot |
+| 9 | Building a simulation system | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook9.ipynb) | recommended | Turn a crystal structure (1AKI) into something a simulation can run: repair missing residues and hydrogens with PDBFixer, assign the Amber force field, solvate in a periodic box, neutralise the charge, and watch the energy fall at every iteration of the minimisation |
 
 The notebooks build on each other. Notebook 1 teaches the mechanics that every later notebook
 assumes; do it first even if you already know some Python.
@@ -54,7 +55,8 @@ assumes; do it first even if you already know some Python.
              ├── lesson05/
              ├── lesson06/
              ├── lesson07/
-             └── lesson08/
+             ├── lesson08/
+             └── lesson09/
    ```
 
    You do not have to create these by hand: each notebook now creates its own folder on the
@@ -222,11 +224,13 @@ If you use any of these in your own work, cite them. Every project page below te
 | [Gnina](https://github.com/gnina/gnina) | 5 | GNINA 1.3, *J. Cheminform.*, 2025 |
 | [P2Rank](https://github.com/rdk/p2rank) | 5 | https://github.com/rdk/p2rank |
 | [PoseBusters](https://github.com/maabuu/posebusters) | 5 | [10.1039/D3SC04185A](https://doi.org/10.1039/D3SC04185A) |
-| [PDBFixer / OpenMM](https://openmm.org) | 5, 8 | https://openmm.org |
+| [PDBFixer / OpenMM](https://openmm.org) | 5, 8, 9 | https://openmm.org |
 | [RDKit](https://www.rdkit.org) | 5, 7, 8 | https://www.rdkit.org |
 | [Psi4](https://psicode.org) | 7 | https://psicode.org |
 | [ACPYPE](https://github.com/alanwilter/acpype) (the Python interface to GAFF; bundles AmberTools) | 8 | [*BMC Res. Notes*, 2012](https://doi.org/10.1186/1756-0500-5-367) |
 | [AmberTools](https://ambermd.org/AmberTools.php) (antechamber, parmchk2, tleap) | 8 | https://ambermd.org/cite_amber.php |
+| Amber ff14SB protein force field (as amber14-all.xml) | 9 | [*J. Chem. Theory Comput.*, 2015](https://doi.org/10.1021/acs.jctc.5b00255) |
+| TIP3P water model | 9 | [*J. Chem. Phys.*, 1983](https://doi.org/10.1063/1.445869) |
 | GAFF2, the General Amber Force Field | 8 | [*J. Comput. Chem.*, 2004](https://doi.org/10.1002/jcc.20035) |
 | [SciPy](https://scipy.org) | 8 | https://scipy.org/citing-scipy/ |
 | [HADDOCK3](https://github.com/haddocking/haddock3) | 6 | https://www.bonvinlab.org/haddock3/ |
