@@ -5,10 +5,11 @@ Bioquímica e Biotecnologia of the **Universidade Federal de Viçosa (UFV)**, ta
 and maintained by **[LaSIM](https://github.com/lasim-ufv)** — Laboratório de Simulações
 Moleculares, Departamento de Bioquímica e Biologia Molecular, UFV, Viçosa – MG, Brazil.
 
-Ten notebooks take you from "I have never written a line of Python" to predicting structures,
-docking molecules, running quantum-chemistry calculations, building a force field by hand and
-running your own molecular dynamics simulation — reading the output critically, and knowing
-what each method can and cannot tell you.
+Eleven notebooks take you from "I have never written a line of Python" to predicting
+structures, docking molecules, running quantum-chemistry calculations, building a force field
+by hand, running your own molecular dynamics simulation and analysing the trajectory it
+produces — reading the output critically, and knowing what each method can and cannot tell
+you.
 
 **You do not need to install anything.** Everything runs in Google Colab, in your browser, on
 Google's computers. You need a Google account and a reasonable internet connection.
@@ -32,11 +33,13 @@ your own copy** — see [How to work with these notebooks](#how-to-work-with-the
 | 8 | Molecular mechanics with GAFF and OpenMM | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook08.ipynb) | no | Parameterize a molecule with GAFF from Python (ACPYPE), read every force constant and charge out of an OpenMM System, write the Amber energy function yourself and check it against OpenMM, then run the scans of Notebook 7 and see where a force field agrees with quantum mechanics and where it cannot |
 | 9 | Building a simulation system | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook09.ipynb) | recommended | Turn a crystal structure (1AKI) into something a simulation can run: repair missing residues and hydrogens with PDBFixer, assign the Amber force field, verify the disulfides and the net charge, solvate in a periodic box, neutralise it, and watch the energy fall at every iteration of the minimisation |
 | 10 | Equilibration and production | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook10.ipynb) | **yes** | Give that system motion: assign Maxwell–Boltzmann velocities, couple a thermostat and a barostat, equilibrate in NPT under a restraint schedule **you** decide, release the protein, and run production in strides that checkpoint to disk — so a lost Colab session costs one stride, not the whole run |
+| 11 | Analysing the trajectory | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lasim-ufv/BQI762_structural_bioinformatics/blob/main/notebook11.ipynb) | no | Measure the properties of Notebook 2 — radius of gyration, the catalytic distance, φ/ψ, secondary structure — on every frame instead of on one structure, so each number becomes a distribution; add RMSD and RMSF; compare the flexibility your simulation predicts with the one the crystallographer measured; and finish with the question that decides whether any of it counts: **was the run long enough?** |
 
 Notebooks 9, 10 and 11 are one continuous piece of work: 9 builds the system, 10 runs it, 11
-analyses the trajectory. The others can be taken more independently, but Notebook 1 teaches
-the mechanics that every later notebook assumes — do it first even if you already know some
-Python.
+analyses the trajectory. Notebook 11 also closes a loop with Notebook 2, measuring the same
+properties on a trajectory instead of a single structure. The others can be taken more
+independently, but Notebook 1 teaches the mechanics that every later notebook assumes — do it
+first even if you already know some Python.
 
 ---
 
@@ -61,7 +64,8 @@ Python.
              ├── lesson07/
              ├── lesson08/
              ├── lesson09/
-             └── lesson10/
+             ├── lesson10/
+             └── lesson11/
    ```
 
    You do not have to create these by hand: each notebook creates its own folder on the first
@@ -94,7 +98,7 @@ The workflow for every class is the same:
 
 ## Every notebook opens the same way
 
-All ten notebooks begin with the same two sections, in the same order, with the same cells:
+All eleven notebooks begin with the same two sections, in the same order, with the same cells:
 
 1. **Installing the software** — whatever that lesson needs.
 2. **Connecting Google Drive** — two cells: mount the Drive, then define `drivepath` and move into it.
@@ -164,6 +168,8 @@ The runtime reconnects, so you start again from the top. Notebook 1 shows you ho
 with `!nvidia-smi`. GPU time on the free tier is limited; if you are refused one, Notebook 5
 still runs on the CPU (just slower), while Notebooks 4 and 10 really do need one — Notebook 10
 reports its throughput in ns/day, and on a CPU you will see what the difference costs.
+Notebook 11 needs no GPU at all, and does not even install OpenMM: analysis is cheap compared
+with the simulation that produced the data.
 
 ---
 
@@ -178,7 +184,7 @@ os.makedirs(drivepath, exist_ok=True)
 
 `drivepath` is **the folder on your Google Drive where that lesson writes its files** —
 downloaded structures, prepared receptors, docking poses, plots, optimized geometries,
-trajectories. It is the same name in all ten notebooks, so once you understand it in
+trajectories. It is the same name in all eleven notebooks, so once you understand it in
 Notebook 1 you understand it everywhere.
 
 If you prefer a different folder, change that one line; everything downstream follows it. If a
@@ -189,12 +195,14 @@ always that Drive was not mounted, or that `drivepath` points somewhere that doe
 the system Notebook 9 prepared. Its Section 3 copies three files across — `minimized.pdb`,
 `system.xml` and `state.xml` — rather than reading them in place, so that `lesson10` is
 self-contained and re-running Notebook 9 later cannot silently change what Notebook 10 ran on.
+Notebook 11 does the same thing one step further along, copying `equilibrated.pdb` and the
+`production_*.dcd` files out of `lesson10`.
 
 ---
 
 ## Exercises
 
-Notebooks 2 to 10 end with an exercise and a blank cell that says
+Notebooks 2 to 11 end with an exercise and a blank cell that says
 *"Write your interpretation here"*.
 
 **Take that cell seriously.** Reporting a number is the easy half of computational chemistry;
@@ -223,6 +231,9 @@ check this table.
 | The minimisation stops early in Notebook 9 | It converged: the forces fell below `tolerance` before the iteration limit | Nothing is wrong. Asking for more iterations will not change the result; lowering the tolerance will |
 | Notebook 10 says "all strides are already done" | The production run finished, or an old run left its files in `lesson10` | Raise `n_strides`, or delete the `production_*.xml` files to run it again |
 | A Notebook 10 stride is interrupted | A `.dcd` without its `.xml` is an unfinished stride | Just re-run the production cell. A stride only counts as finished when its `.xml` exists, so the interrupted one is redone |
+| Every time axis in Notebook 11 looks wrong | The frame interval read from the DCD header disagrees with the `save_every_ps` you used in Notebook 10 | Set `frame_interval_ps` in Section 4 by hand; everything downstream follows it |
+| Notebook 11 runs out of memory in Section 11 | The RMSF cell holds every atom of every loaded frame at once, to align them | Lower `rmsf_n_frames`. The cell prints its own memory estimate before it starts |
+| DSSP in Notebook 11 takes forever | It works out the hydrogen-bonding pattern of every residue in every frame | Lower `dssp_n_frames`; a couple of hundred frames is enough for the picture |
 | `nvidia-smi: command not found` | No GPU attached to this runtime | Runtime → Change runtime type → T4 GPU, then run from the top |
 | A cell runs forever | Usually a large download, a long optimization, or a production run | Check the progress bar; the install cells of Notebooks 5 and 6 legitimately take 5–10 minutes, and Notebook 10 reports how much time it has left |
 | A 3D viewer shows an empty box | The structure file was not written, or was read with the wrong format | Re-run the cell that creates the file and check it appears in your Drive folder |
@@ -239,7 +250,7 @@ If you use any of these in your own work, cite them. Every project page below te
 
 | Tool | Used in | Project page |
 |---|---|---|
-| [MDAnalysis](https://www.mdanalysis.org) | 1, 2, 3, 10 | https://www.mdanalysis.org/pages/citations/ |
+| [MDAnalysis](https://www.mdanalysis.org) | 1, 2, 3, 10, 11 | https://www.mdanalysis.org/pages/citations/ |
 | [py3Dmol / 3Dmol.js](https://3dmol.csb.pitt.edu) | all | https://3dmol.csb.pitt.edu |
 | [ColabFold](https://github.com/sokrypton/ColabFold) | 4 | [Nature Methods, 2022](https://www.nature.com/articles/s41592-022-01488-1) |
 | [AlphaFold2](https://github.com/google-deepmind/alphafold) | 4 | [Nature, 2021](https://www.nature.com/articles/s41586-021-03819-2) |
@@ -256,6 +267,7 @@ If you use any of these in your own work, cite them. Every project page below te
 | Amber ff14SB protein force field (as amber14-all.xml) | 9, 10 | [*J. Chem. Theory Comput.*, 2015](https://doi.org/10.1021/acs.jctc.5b00255) |
 | TIP3P water model | 9, 10 | [*J. Chem. Phys.*, 1983](https://doi.org/10.1063/1.445869) |
 | Particle Mesh Ewald | 9, 10 | [*J. Chem. Phys.*, 1993](https://doi.org/10.1063/1.464397) |
+| DSSP, the secondary-structure assignment | 2, 11 | [*Biopolymers*, 1983](https://doi.org/10.1002/bip.360221211) |
 | [SciPy](https://scipy.org) | 8 | https://scipy.org/citing-scipy/ |
 | [HADDOCK3](https://github.com/haddocking/haddock3) | 6 | https://www.bonvinlab.org/haddock3/ |
 | [CNS](http://cns-online.org) (engine used by HADDOCK3) | 6 | free for non-profit use only |
@@ -289,6 +301,19 @@ Terms that will come up before they are formally defined.
 - **Dihedral (torsion) angle** — the rotation about a bond, defined by four atoms. The
   coordinate that conformational preference lives in.
 - **RMSD** — root-mean-square deviation: one number for how different two structures are, in Å.
+  It compares positions, so the structures must be superposed first, and what you superpose on
+  is part of the measurement.
+- **RMSF** — root-mean-square *fluctuation*: one number per residue for how much it moved about
+  its own average position. RMSD is one number per frame; RMSF is one number per residue.
+- **B-factor** — the crystallographer's measure of how smeared out an atom's electron density
+  is. Part of it is thermal motion, so it can be turned into an equivalent RMSF and compared
+  with a simulation — a prediction against an independent measurement, with nothing fitted.
+- **DSSP** — the standard algorithm for assigning secondary structure from backbone geometry
+  and hydrogen bonding. It is a definition applied to coordinates, not an observation.
+- **Block averaging** — the way to put an error bar on an average over a trajectory.
+  Consecutive frames are correlated, so the usual standard error is wrong, usually by a lot;
+  averaging within blocks of increasing length and watching where the estimate levels off
+  gives the honest number.
 - **Docking score** — a heuristic number fitted to rank poses. **It is not a binding free
   energy**, and you should never report it as one.
 - **MSA** — multiple sequence alignment. For AlphaFold2 it is the most important input by far:
